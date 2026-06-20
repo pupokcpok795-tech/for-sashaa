@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>для сашик🩶🪽</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4ec, #f8bbd0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden; /* Защита от горизонтальной прокрутки из-за конфетти */
+        }
+        .card {
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 40px rgba(233, 30, 99, 0.25);
+            border: 2px solid #fff;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #ad1457;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .sub {
+            font-size: 1.2rem;
+            color: #880e4f;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #4a1a2c;
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 40px 10px 40px 10px;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 8px rgba(233, 30, 99, 0.1);
+        }
+        .secret-btn {
+            background: #d81b60;
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+            box-shadow: 0 8px 0 #880e4f;
+            margin-top: 10px;
+        }
+        .secret-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 0 0 #880e4f;
+        }
+        .secret-text {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c2185b;
+            opacity: 0;
+            transition: 0.5s;
+            min-height: 60px;
+        }
+        .secret-text.show {
+            opacity: 1;
+        }
+        .hearts {
+            font-size: 2rem;
+            margin-top: 15px;
+            letter-spacing: 8px;
+        }
+        /* Конфетти теперь падают по всему экрану body */
+        .confetti {
+            position: fixed;
+            border-radius: 2px;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear forwards; /* Используем forwards вместо infinite */
+            z-index: 1;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        /* Адаптив */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>С ДНЁМ РОЖДЕНИЯ🪽🤍</h1>
+    <div class="sub">я не пойму почему у нас так дохуя всего общего🫰🏿</div>
+
+    <div class="message">
+        Пусть твой брак с Каином длиться вечно🙄<br>
+        Или брак со мной😏😎
+    </div>
+
+    <button class="secret-btn" id="secretBtn">💌 Нажми, если любишь Каина</button>
+
+    <div class="secret-text" id="secretText">
+        🪽 Надеюсь ты купишь дакимакуру с Каином 🫰🏿<br>
+        Надеются тебя изобьет тунг тунг сахур 
+    </div>
+
+    <div class="hearts">🩶🤍🖤</div>
+</div>
+
+<script>
+    const btn = document.getElementById('secretBtn');
+    const secret = document.getElementById('secretText');
+
+    // Переключение секретного текста
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation(); // Чтобы клик по кнопке не вызывал лишние конфетти от клика по карте
+        secret.classList.toggle('show');
+        this.textContent = secret.classList.contains('show') ? '🪽🤍' : '🖤 Нажми, если любишь Каина';
+    });
+
+    // Функция создания одной частицы конфетти
+    function spawnConfetti(xPercentage, yPosition = '-20px', durationRange = 3) {
+        const colors = ['#f44336', '#e91e63', '#9c27b0', '#3f51b5', '#4caf50', '#ffeb3b', '#ff9800', '#00bcd4'];
+        const el = document.createElement('div');
+        
+        el.classList.add('confetti');
+        el.style.left = xPercentage + '%';
+        el.style.top = yPosition;
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        const size = (Math.random() * 10 + 6) + 'px';
+        el.style.width = size;
+        el.style.height = size;
+        
+        const duration = (Math.random() * durationRange + 2);
+        el.style.animationDuration = duration + 's';
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        
+        document.body.appendChild(el);
+
+        // Автоматически удаляем элемент из памяти после завершения анимации
+        setTimeout(() => {
+            el.remove();
+        }, duration * 1000);
+    }
+
+    // Стартовый салют из конфетти
+    function createInitialConfetti() {
+        for (let i = 0; i < 50; i++) {
+            // Разбрасываем генерацию во времени, чтобы они не падали одной плотной стеной
+            setTimeout(() => {
+                spawnConfetti(Math.random() * 100);
+            }, Math.random() * 3000);
+        }
+    }
+
+    createInitialConfetti();
+
+    // Конфетти при клике на карточку
+    document.getElementById('card').addEventListener('click', function(e) {
+        // Определяем горизонтальную координату клика в процентах от ширины экрана
+        const clickXPercentage = (e.clientX / window.innerWidth) * 100;
+        
+        for (let i = 0; i < 15; i++) {
+            // Создаем небольшой разброс вокруг места клика
+            const scatterX = clickXPercentage + (Math.random() * 20 - 10);
+            // Спавним чуть выше текущего клика мыши
+            const clickYPosition = e.clientY + (Math.random() * 40 - 20) + 'px';
+            
+            spawnConfetti(scatterX, clickYPosition, 1.5);
+        }
+    });
+</script>
+
+</body>
+</html>
